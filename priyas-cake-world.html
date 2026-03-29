@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priya's Cake World</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6EE;
+    --rose: #C8637A;
+    --dusty-rose: #E8A4B0;
+    --brown: #6B3A2A;
+    --gold: #D4A853;
+    --dark: #2A1810;
+    --light-pink: #FDE8EE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(253, 246, 238, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,99,122,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--rose);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--brown);
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cta {
+    background: var(--rose);
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.1em;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--brown) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 60px 60px;
+    gap: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(232,164,176,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 2; }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--light-pink);
+    color: var(--rose);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: 30px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(200,99,122,0.2);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--brown);
+    opacity: 0.8;
+    max-width: 420px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--rose);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(200,99,122,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--brown);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,99,122,0.4);
+  }
+
+  .btn-outline {
+    border: 1.5px solid var(--rose);
+    color: var(--rose);
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: var(--rose);
+    color: white;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 50px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--rose);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brown);
+    opacity: 0.7;
+  }
+
+  /* HERO IMAGE COLLAGE */
+  .hero-visual {
+    position: relative;
+    height: 520px;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+
+  .cake-card {
+    position: absolute;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(42,24,16,0.15);
+    transition: transform 0.4s;
+  }
+
+  .cake-card:hover { transform: scale(1.03) rotate(0deg) !important; }
+
+  .cake-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cake-card-1 {
+    width: 260px; height: 280px;
+    top: 0; left: 40px;
+    transform: rotate(-3deg);
+    z-index: 3;
+  }
+
+  .cake-card-2 {
+    width: 220px; height: 240px;
+    top: 40px; right: 0;
+    transform: rotate(4deg);
+    z-index: 2;
+  }
+
+  .cake-card-3 {
+    width: 200px; height: 220px;
+    bottom: 20px; left: 0;
+    transform: rotate(2deg);
+    z-index: 2;
+  }
+
+  .cake-card-4 {
+    width: 180px; height: 200px;
+    bottom: 0; right: 60px;
+    transform: rotate(-5deg);
+    z-index: 3;
+  }
+
+  .badge-stars {
+    position: absolute;
+    top: 200px; left: 180px;
+    background: white;
+    border-radius: 16px;
+    padding: 12px 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--dark);
+  }
+
+  .stars { color: var(--gold); font-size: 0.85rem; }
+
+  /* SECTION STYLES */
+  section { padding: 100px 60px; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--brown);
+    opacity: 0.75;
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* MENU */
+  .menu-section { background: var(--dark); color: var(--cream); }
+
+  .menu-section .section-tag { color: var(--gold); }
+  .menu-section .section-title { color: var(--cream); }
+  .menu-section .section-sub { color: var(--dusty-rose); opacity: 1; }
+
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .menu-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+
+  .menu-item:hover {
+    background: rgba(255,255,255,0.09);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .menu-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .menu-info {
+    padding: 20px;
+  }
+
+  .menu-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .menu-desc {
+    font-size: 0.8rem;
+    color: var(--dusty-rose);
+    opacity: 0.7;
+    line-height: 1.5;
+  }
+
+  .menu-popular {
+    display: inline-block;
+    background: rgba(212, 168, 83, 0.2);
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(212,168,83,0.3);
+  }
+
+  /* ABOUT */
+  .about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-img-wrap {
+    position: relative;
+  }
+
+  .about-main-img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 24px;
+    display: block;
+  }
+
+  .about-accent {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    border-radius: 20px;
+    z-index: -1;
+    opacity: 0.4;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: 30px;
+    left: -20px;
+    background: white;
+    border-radius: 18px;
+    padding: 20px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  .about-badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--rose);
+    display: block;
+    line-height: 1;
+  }
+
+  .about-badge-text {
+    font-size: 0.75rem;
+    color: var(--brown);
+    letter-spacing: 0.05em;
+  }
+
+  .about-features {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--light-pink);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .feature-text h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  .feature-text p {
+    font-size: 0.82rem;
+    color: var(--brown);
+    opacity: 0.7;
+    line-height: 1.5;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--light-pink); }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .testimonials-header .section-sub {
+    margin: 0 auto;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .review-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 4px 30px rgba(200,99,122,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 50px rgba(200,99,122,0.15);
+  }
+
+  .review-quote {
+    font-size: 3rem;
+    color: var(--rose);
+    font-family: 'Playfair Display', serif;
+    line-height: 0.5;
+    margin-bottom: 20px;
+    opacity: 0.4;
+  }
+
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--dark);
+    margin-bottom: 24px;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  .author-stars {
+    font-size: 0.75rem;
+    color: var(--gold);
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--dark);
+    color: var(--cream);
+    text-align: center;
+  }
+
+  .contact-section .section-tag { color: var(--gold); }
+  .contact-section .section-title { color: var(--cream); }
+  .contact-section .section-sub { color: var(--dusty-rose); margin: 0 auto 50px; }
+
+  .contact-cards {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px 40px;
+    min-width: 200px;
+    transition: all 0.3s;
+  }
+
+  .contact-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-4px);
+  }
+
+  .contact-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+
+  .contact-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .contact-card p {
+    font-size: 0.82rem;
+    color: var(--dusty-rose);
+    opacity: 0.8;
+  }
+
+  .open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(100, 200, 100, 0.15);
+    border: 1px solid rgba(100,200,100,0.3);
+    color: #6fcf97;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 40px;
+  }
+
+  .open-dot {
+    width: 8px;
+    height: 8px;
+    background: #6fcf97;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+  }
+
+  .order-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    color: white;
+    padding: 18px 50px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    box-shadow: 0 10px 40px rgba(200,99,122,0.3);
+  }
+
+  .order-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 50px rgba(200,99,122,0.4);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #1a0e09;
+    color: rgba(253,246,238,0.5);
+    text-align: center;
+    padding: 30px;
+    font-size: 0.8rem;
+  }
+
+  footer span { color: var(--rose); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* DIVIDER */
+  .divider {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--rose);
+    font-size: 1.4rem;
+    letter-spacing: 0.5em;
+    opacity: 0.4;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { height: 300px; }
+    .cake-card-1 { width: 150px; height: 160px; }
+    .cake-card-2 { width: 130px; height: 140px; }
+    .cake-card-3 { width: 120px; height: 130px; }
+    .cake-card-4 { width: 110px; height: 120px; }
+    section { padding: 70px 24px; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .about-section { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .menu-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Priya's <span>Cake World</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">🎂 Handcrafted with Love</div>
+    <h1>Every Cake Tells a <em>Sweet Story</em></h1>
+    <p class="hero-desc">Custom cakes baked fresh to order — from celebration cakes to daily indulgences. Pure ingredients, zero compromise on taste.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#contact" class="btn-outline">Order Now</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">5.0</span>
+        <span class="stat-label">Google Rating</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">12+</span>
+        <span class="stat-label">Reviews</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">24h</span>
+        <span class="stat-label">Always Open</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <!-- Using CSS gradient placeholders since we can't embed local images -->
+    <div class="cake-card cake-card-1" style="background: linear-gradient(135deg, #3d1a0e, #6B3A2A); display:flex; align-items:center; justify-content:center; font-size:4rem;">🎂</div>
+    <div class="cake-card cake-card-2" style="background: linear-gradient(135deg, #C8637A, #E8A4B0); display:flex; align-items:center; justify-content:center; font-size:3.5rem;">🍰</div>
+    <div class="cake-card cake-card-3" style="background: linear-gradient(135deg, #D4A853, #F4C87A); display:flex; align-items:center; justify-content:center; font-size:3rem;">🧁</div>
+    <div class="cake-card cake-card-4" style="background: linear-gradient(135deg, #2A1810, #6B3A2A); display:flex; align-items:center; justify-content:center; font-size:2.5rem;">🍫</div>
+
+    <div class="badge-stars">
+      <span class="stars">★★★★★</span>
+      <span style="font-size:0.8rem; color:#6B3A2A;">5.0 Rating</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <span class="section-tag">✦ Our Specialties</span>
+      <h2 class="section-title">Cakes for Every Occasion</h2>
+      <p class="section-sub">Made fresh to order with premium ingredients and love in every layer.</p>
+    </div>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-img" style="background: linear-gradient(135deg, #1a0a05, #3d1a0e); display:flex; align-items:center; justify-content:center; font-size:4rem;">🍫</div>
+      <div class="menu-info">
+        <span class="menu-popular">⭐ Popular</span>
+        <div class="menu-name">Black Forest Cake</div>
+        <div class="menu-desc">Classic layers of chocolate sponge, whipped cream & cherries</div>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-img" style="background: linear-gradient(135deg, #5a2d82, #9b59b6); display:flex; align-items:center; justify-content:center; font-size:4rem;">🦄</div>
+      <div class="menu-info">
+        <span class="menu-popular">⭐ Popular</span>
+        <div class="menu-name">Unicorn Cake</div>
+        <div class="menu-desc">Magical rainbow layers with hand-piped floral decoration</div>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-img" style="background: linear-gradient(135deg, #7b4a1e, #c8844a); display:flex; align-items:center; justify-content:center; font-size:4rem;">🍬</div>
+      <div class="menu-info">
+        <div class="menu-name">Chocolate Truffle Cake</div>
+        <div class="menu-desc">Rich truffle ganache with velvety chocolate sponge</div>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-img" style="background: linear-gradient(135deg, #f9e4c0, #f4c87a); display:flex; align-items:center; justify-content:center; font-size:4rem;">🍑</div>
+      <div class="menu-info">
+        <div class="menu-name">Butterscotch Cake</div>
+        <div class="menu-desc">Smooth butterscotch cream with crunchy praline topping</div>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-img" style="background: linear-gradient(135deg, #1a3a1a, #4a8a4a); display:flex; align-items:center; justify-content:center; font-size:4rem;">🍍</div>
+      <div class="menu-info">
+        <div class="menu-name">Pineapple Cake</div>
+        <div class="menu-desc">Light & airy sponge with fresh pineapple cream filling</div>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-img" style="background: linear-gradient(135deg, #3d1a2e, #c86090); display:flex; align-items:center; justify-content:center; font-size:4rem;">🫐</div>
+      <div class="menu-info">
+        <div class="menu-name">Blueberry Cake</div>
+        <div class="menu-desc">Fresh blueberry compote with cream cheese frosting</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px; display:flex; gap:20px; flex-wrap:wrap;">
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px 22px; color:var(--dusty-rose); font-size:0.82rem;">🎂 Dry Fruits Cake</div>
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px 22px; color:var(--dusty-rose); font-size:0.82rem;">🍰 White Forest Cake</div>
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px 22px; color:var(--dusty-rose); font-size:0.82rem;">🧁 Butter Scotch Glass Cakes</div>
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px 22px; color:var(--dusty-rose); font-size:0.82rem;">🎂 Authentic Plum Cake</div>
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px 22px; color:var(--dusty-rose); font-size:0.82rem;">🍫 Truffle Delight</div>
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px 22px; color:var(--dusty-rose); font-size:0.82rem;">🎉 Custom Theme Cakes</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding: 100px 60px;">
+  <div class="about-section">
+    <div class="about-img-wrap">
+      <div style="width:100%; height:480px; background: linear-gradient(135deg, var(--light-pink), var(--dusty-rose)); border-radius:24px; display:flex; align-items:center; justify-content:center; font-size:8rem; position:relative;">
+        🎂
+        <div class="about-accent"></div>
+        <div class="about-badge">
+          <span class="about-badge-num">4+</span>
+          <span class="about-badge-text">Years of Baking</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <span class="section-tag">✦ Our Story</span>
+      <h2 class="section-title">Baked with Passion,<br>Delivered with Love</h2>
+      <p class="section-sub">Priya's Cake World started as a dream to bring joy to every celebration — from birthdays to anniversaries, we craft cakes that taste as beautiful as they look.</p>
+
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">🌿</div>
+          <div class="feature-text">
+            <h4>100% Fresh Ingredients</h4>
+            <p>We use only the finest quality ingredients — no preservatives, no shortcuts.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✨</div>
+          <div class="feature-text">
+            <h4>Custom Designs</h4>
+            <p>Every cake is uniquely crafted to your vision — theme, flavour, and size.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🕐</div>
+          <div class="feature-text">
+            <h4>Open 24 Hours</h4>
+            <p>We're always here for last-minute orders and sweet emergencies!</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⭐</div>
+          <div class="feature-text">
+            <h4>5-Star Rated</h4>
+            <p>Loved by 12+ happy customers on Google with a perfect 5.0 rating.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="testimonials-header">
+    <span class="section-tag">✦ Customer Love</span>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-sub">Real words from real cake lovers — because their joy is our greatest reward.</p>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Really tasty and hygienic cake. Choco truffle is my all time favourite. Cupcakes and chocolates are too good. Do order from her — she is the best!!</p>
+      <div class="review-author">
+        <div class="author-avatar">SR</div>
+        <div>
+          <div class="author-name">Shilpa Raj</div>
+          <div class="author-stars">★★★★★ Google Review</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Thank you so much for the most delicious cakes. They not only tasted out of this world fabulous, they even looked wonderful and pleasant. You are amazing!</p>
+      <div class="review-author">
+        <div class="author-avatar">PD</div>
+        <div>
+          <div class="author-name">Prerana Das</div>
+          <div class="author-stars">★★★★★ Google Review</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">The cake was absolutely perfect for my daughter's birthday. Beautiful design, wonderful taste, and delivered exactly on time. Will definitely order again!</p>
+      <div class="review-author">
+        <div class="author-avatar">AK</div>
+        <div>
+          <div class="author-name">Anjali K.</div>
+          <div class="author-stars">★★★★★ Google Review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:50px;">
+    <div style="display:inline-flex; align-items:center; gap:10px; background:white; padding:16px 30px; border-radius:50px; box-shadow:0 4px 20px rgba(200,99,122,0.12);">
+      <span style="font-size:1.5rem; color:var(--gold);">★★★★★</span>
+      <span style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--dark);">5.0 on Google</span>
+      <span style="font-size:0.8rem; color:var(--brown); opacity:0.6;">· 12 Reviews</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="open-badge">
+    <div class="open-dot"></div>
+    Open 24 Hours · 7 Days a Week
+  </div>
+
+  <span class="section-tag">✦ Get In Touch</span>
+  <h2 class="section-title" style="margin-bottom:16px;">Ready to Order Your<br>Dream Cake?</h2>
+  <p class="section-sub">Whether it's a birthday, anniversary, or just because — we'd love to bake something special for you.</p>
+
+  <div class="contact-cards">
+    <div class="contact-card">
+      <span class="contact-icon">📍</span>
+      <h4>Location</h4>
+      <p>O P Road, 19<br>Near Kolkata, West Bengal</p>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">📞</span>
+      <h4>Call Us</h4>
+      <p>Available 24/7<br>for your orders</p>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">🕐</span>
+      <h4>Hours</h4>
+      <p>Open 24 Hours<br>All Days</p>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">⭐</span>
+      <h4>Rating</h4>
+      <p>5.0 Stars<br>on Google Maps</p>
+    </div>
+  </div>
+
+  <a href="tel:+91" class="order-btn">📞 Call to Order Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Priya's Cake World</span> · Made with ❤️ and lots of frosting · Kolkata, West Bengal</p>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.menu-item, .review-card, .feature-item, .contact-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
